@@ -1,0 +1,81 @@
+<div class="row">
+  <div class="col-3">
+    <div *ngIf="divVisibility == 'Visible'" class="bg-danger p-4">Div 11</div>
+  </div>
+  <div class="col-3">
+    @if (divVisibility == 'Visible') {
+      <div class="bg-success p-4">Shown because of same values</div>
+    } @else {
+      <p>Div is hidden</p>
+    }
+  </div>
+</div>
+<hr />
+<div class="row">
+  <div class="col-3">
+    <button class="btn btn-success" (click)="setVisibility('Visible')">Show</button>
+    <button class="btn btn-danger" (click)="setVisibility('Hidden')">Hide</button>
+  </div>
+  <div class="col-3">
+    <input type="text" [(ngModel)]="txt1" (input)="setVisibilityByValue()" />
+    <input type="text" [(ngModel)]="txt2" (input)="setVisibilityByValue()" />
+  </div>
+  <div class="col-3">
+    <input type="text" [(ngModel)]="txtSearch" (change)="checkLetterE()" />
+    @if (txtSearch) {
+      <p>E present</p>
+    } @else {
+      <p>E not present</p>
+    }
+  </div>
+</div>
+<div class="row">
+  <div class="col-3">
+    <ul>
+      @for (item of cityList; track $index) {
+        <!-- <li>{{item}}</li> -->
+        <button class="btn btn-sm btn-warning mx-2 mt-2">{{ item }}</button>
+      }
+      <!-- <li *ngFor="let city of cityList" >{{city}}</li> -->
+    </ul>
+  </div>
+</div>
+<div class="row">
+  <div class="col-4 m-5">
+    <table class="table table-bordered">
+      <thead>
+        <tr>
+          <th>Sr No</th>
+          <th>Employee Name</th>
+          <th>City</th>
+          <th>Mobile No</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- @for (employee of employeeList; track $index) {
+          <tr>
+            <td>{{ $index +1 }}</td>
+            <td>{{ employee.employee }}</td>
+            <td>{{ employee.city }}</td>
+            <td>{{ employee.mobile }}</td>
+          </tr>
+        } -->
+
+        <tr *ngFor="let employee of employeeList; let srNo = index">
+          <td>{{ srNo + 1 }}</td>
+          <td>{{ employee.employee }}</td>
+          <td>{{ employee.city }}</td>
+          <td>{{ employee.mobile }}</td>
+          <td>
+            @if (employee.isActive == true) {
+              <p class="text-success">Active</p>
+            }@else {
+                <p class="text-danger">Non Active</p>
+            }
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

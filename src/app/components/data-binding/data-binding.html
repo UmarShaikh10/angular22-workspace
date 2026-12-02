@@ -1,0 +1,125 @@
+<div class="row">
+  <div class="col-6 p-3 bg-primary">
+    <h1>One Way Data-Binding</h1>
+  </div>
+  <div class="col-6 p-3 bg-warning">
+    <h1>Two Way Data-Binding</h1>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col-6">
+    <div class="row">
+      <div class="col-6 p-5 bg-secondary">From .ts => .html</div>
+      <div class="col-6 p-5 bg-success">From .html => .ts</div>
+    </div>
+  </div>
+  <div class="col-6 p-3 bg-danger">
+    <h1>Using NgModel</h1>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col-6">
+    <div class="row">
+      <div class="col-6 p-3 bg-danger">
+        <ul>
+          <li>Interpolation</li>
+          <li>Property Binding</li>
+        </ul>
+      </div>
+      <div class="col-6 p-3 bg-danger">
+        <ul>
+          <li>Event Binding</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<Section>
+  <!-- Interpolation -->
+
+  <div class="row">
+    <div class="col-3">
+      <h1>{{ course }}</h1>
+    </div>
+    <div class="col-3">
+      <h1>{{ rollNo }}</h1>
+    </div>
+    <div class="col-3">
+      <input type="text" value="{{ videoCount }}" />
+    </div>
+    <div class="col-3">
+      {{ myName }}
+    </div>
+  </div>
+</Section>
+<!-- ------------------------------------- -->
+
+<section>
+  <!-- Property Binding -->
+  <div class="row">
+    <div class="col-3">
+      <h2 [class]="textColorClassName">Hello Angular</h2>
+    </div>
+    <div class="col-3">
+      <input [type]="inputType" />
+    </div>
+    <div class="col-3">
+      <input type="text" [value]="videoCount" />
+    </div>
+    <div class="col-3">
+      <textarea [placeholder]="myPlaceHolderText" [rows]="addressRows"></textarea>
+    </div>
+  </div>
+</section>
+
+<!-- ------------------------------------- -->
+
+<section>
+  <!-- Event Binding -->
+  <div class="row">
+    <div class="col-3">
+      <button class="btn btn-primary" (click)="showWelcomeText()">Show Welcome</button>
+    </div>
+    <div class="col-3">
+      <button class="btn btn-primary" (click)="showSelectedLanguage('C#')">C#</button>
+      <button class="btn btn-primary" (click)="showSelectedLanguage('SQL Server')">
+        SQL Server
+      </button>
+      <button class="btn btn-primary" (click)="showSelectedLanguage('Angular')">Angular</button>
+    </div>
+    <div class="col-3">
+      <select class="form-select" (change)="onCityChanges()">
+        <option>Pune</option>
+        <option>Nagpur</option>
+        <option>Mumbai</option>
+      </select>
+    </div>
+    <div class="col-3">
+      <!-- <textarea (change)="onAddressChanges()"></textarea> -->
+      <textarea value="{{ course }}" (input)="onAddressChanges()"></textarea>
+    </div>
+  </div>
+</section>
+
+<div class="row">
+  <div class="col-3">
+    <input type="text" [(ngModel)]="course" />
+  </div>
+  <div class="col-3">
+    <select class="form-select" [(ngModel)]="selectedCity">
+      <option>Pune</option>
+      <option>Nagpur</option>
+      <option>Mumbai</option>
+    </select>
+  </div>
+  Selected City - {{selectedCity}}
+</div>
+<div class="row">
+  <div class="col-3 p-5">
+      <input type="checkbox" [(ngModel)]="isChecked">
+  <br>{{isChecked}}
+  </div>
+</div>

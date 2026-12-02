@@ -1,0 +1,31 @@
+<div class="row">
+    <div class="col-3">
+        <div class="p-3" [ngClass]="divClassName">
+            Div A
+        </div>
+    </div>
+    <div class="col-3" [ngClass]="isCheckActive ? 'bg-secondary' : 'bg-danger'">
+        <div class="p-3">
+            Div B
+        </div>
+    </div>
+    <div class="col-3" [ngClass]="isCheckActive ? 'bg-secondary' : 'bg-white border border-dark border-1'">
+        <div class="p-3"  [ngStyle]="myCustomCSS">
+            Div C
+        </div>
+    </div>
+</div>
+<hr>
+<div class="row">
+    <div class="col-3">
+        <button class="btn btn-success" (click)="addBgColor('bg-success')">Success</button>
+        <button class="btn btn-danger" (click)="addBgColor('bg-danger')">Danger</button>
+    </div>
+    <div class="col-3">
+        <button class="btn btn-success" (click)="addCSS('green')">Success</button>
+        <button class="btn btn-danger" (click)="addCSS('red')">Danger</button>
+    </div>
+    <div class="col-3">
+        <input type="checkbox"  [(ngModel)]="isCheckActive">
+    </div>
+</div>
